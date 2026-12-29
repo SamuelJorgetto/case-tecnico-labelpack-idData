@@ -2,12 +2,17 @@
 Case Engenharia de Dados, tratamento e modelagem de Dados
 
 Case LabelPack — Pipeline 100% SQL
-Recriação completa do pipeline de vendas por região em SQL puro, materializando cada camada como tabela no Unity Catalog (workspace.default):
+Documentação do caso "relatório de vendas por região abaixo do fechamento financeiro" (outubro/2026) e do pipeline corrigido.
 
-Bronze — ingestão bruta dos CSVs do volume (inclui o reenvio do dia 15 e os clientes duplicados)
-Silver — dedup por pedido_id, status case-insensitive, cliente com região mais recente
-Gold — relatório de receita faturada por região (outubro/2026)
-Validação — comparação com o fechamento financeiro (fonte da verdade)
+As células deste notebook
+Bronze — ingestão bruta do volume (SQL) — cria as tabelas labelpack_vendas_brz, labelpack_clientes_brz e labelpack_fechamento_brz lendo os CSVs direto do volume com read_files. Guarda os dados como chegaram, sem limpar: inclusive o reenvio duplicado do dia 15 e os 6 clientes duplicados. Resultado: 1.168 linhas de venda (1.120 pedidos únicos) e 186 linhas de cliente (180 únicos).
+Silver — dedup e filtro de status (SQL) — é aqui que as correções de negócio moram. Cria labelpack_vendas_slv: pedidos únicos FATURADOS (dedup por pedido_id com QUALIFY + upper(status), indiferente à caixa) e labelpack_clientes_slv: um cliente por linha, com a região da data_atualizacao mais recente. Resultado: 1.058 pedidos faturados únicos, 180 clientes.
+Gold — relatório por região (SQL) — cria labelpack_relatorio_outubro_gld: receita faturada por região, juntando vendas × clientes. É o número que o relatório mensal deve reportar daqui pra frente.
+Diagnóstico (SQL) — compara o relatório ANTIGO (saída do pipeline bugado) com o fechamento e mostra a magnitude do problema por região: 13,8% a 21,8% abaixo.
+Resolução — antes vs depois (md) — tabela consolidada: relatório antigo × pipeline corrigido × fechamento. O erro cai de 16% para 1,5%, e Nordeste e Norte passam a bater centavo a centavo.
+Validação (SQL) — reconciliação formal do Gold vs fechamento: 2 de 5 regiões exatas, gap total de −283.901,81 (as vendas do dia 31 que não chegaram).
+Guard — gate de completude (SQL) — verifica se todos os arquivos do mês chegaram (dias recebidos vs dias esperados) ANTES de gerar o relatório. Para outubro: 30 recebidos vs 31 esperados → "FALTAM ARQUIVOS". Trocar o mês em inicio a cada rodada.
+Conclusão (md) — as três respostas do case: o que aconteceu (5 causas), o número correto de outubro (o do fechamento) e as garantias para novembro, além das recomendações de migração para o Databricks.
 
 
 
