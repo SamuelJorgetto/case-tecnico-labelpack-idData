@@ -39,4 +39,4 @@ Mesma tabela do diagnóstico, agora com o pipeline corrigido lado a lado: o erro
 O que restou (−1,5%) não é erro de cálculo: são as vendas do dia 31/10, cujo arquivo nunca chegou ao volume (detalhes na Conclusão).
 
 
-IA - Uso de IA no projeto foi usada principalmente para ajudar a criação do README eficiente e para ser um copiloto e ajudar na investigação e pensamento analítico de como pensar / analisar e resolver o problema
+IA - Uso de IA no projeto foi usada principalmente para ajudar a criação do README eficiente e  como copiloto na investigação do problema, organização do raciocínio analítico e avaliação de possíveis abordagens para a solução. Tendo assim uma visão / copiloto para a agilidade e pensamento da solução analítica. 
