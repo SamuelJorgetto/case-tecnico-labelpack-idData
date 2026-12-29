@@ -37,3 +37,6 @@ Mesma tabela do diagnóstico, agora com o pipeline corrigido lado a lado: o erro
 | **Total** | **15.610.708,85** | **18.310.698,28** | **18.594.600,09** | **−16,0%** | **−1,5%** |
 
 O que restou (−1,5%) não é erro de cálculo: são as vendas do dia 31/10, cujo arquivo nunca chegou ao volume (detalhes na Conclusão).
+
+
+IA - Uso de IA no projeto foi usada principalmente para ajudar a criação do README eficiente e para ser um copiloto e ajudar na investigação e pensamento analítico de como pensar / analisar e resolver o problema
